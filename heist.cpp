@@ -49,6 +49,8 @@ istream &operator>>(istream &in, Location &loc)
     loc.locSearchFlag = false;
     return in;
 }
+ostream &operator<<(ostream &out, const Character &ch) { return out << ch.characterName << " (" << ch.characterRole << ")"; }
+istream &operator>>(istream &in, Character &ch) { return in >> ch.characterName >> ch.characterRole >> ch.nationality; }
 
 // adds a collected tile into rack or throws if full
 void TileRack::addTile(char ltr, int pos, WordRow r)
