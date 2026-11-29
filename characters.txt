@@ -1,0 +1,9 @@
+Name|Role|Nationality|Pos|Cook|Guard|Servant|Child|Partner_1|Partner_2|PA
+Zafar|Victim|British|1|P|M|M|E|P|C|T
+Tariq|Cook|Pakistani|2|A|O|A|T|O|O|H
+Bilal|Guard|Mongolian|3|K|N|L|H|R|L|A
+Kamran|Servant|Malaysian|4|I|G|A|I|T|O|I
+Sara|Child|Ethiopian|5|S|O|Y|O|U|M|L
+Hamza|Partner 1|Portuguese|6|T|L|S|P|G|B|A
+Nadia|Partner 2|Colombian|7|A|I|I|I|A|I|N
+Ayesha|PA|Thai|8|N|A|A|A|L|A|D

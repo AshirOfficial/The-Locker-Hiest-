@@ -1,0 +1,6 @@
+Max_Turns = 25
+Starting_Credibility = 100
+Every_Wrong_Turn = -5
+Every_Wrong_Word = -10
+Visit_Or_Interview_Cost = 1_Turn
+View_Scrabble_Board_Cost = 0_Turns

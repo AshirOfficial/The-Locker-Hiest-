@@ -1,0 +1,37 @@
+====================================================
+           THE LOCKER HEIST - ABOUT GAME
+====================================================
+A theft has occurred inside a private cottage belonging
+to Zafar, a British business owner. You play as the
+Detective investigating the case before time runs out.
+
+HOW TO PLAY:
+1. Search all 7 rooms in the cottage to collect the
+   7 clue letters that form Word 1 (7 letters).
+2. Interview the 8 people present at the cottage to
+   collect the 8 clue letters that form Word 2
+   (8 letters, revealing the culprit's nationality).
+3. Certain characters require minimum Credibility:
+   - House Help (Cook, Guard, Servant): 0+
+   - Personal Assistant (PA): 35+
+   - Business Partners (Partner 1 & 2): 50+
+   - Owner's Child: 75+
+   - Victim (Zafar): 80+
+4. Viewing the Scrabble board costs 0 turns. Searching,
+   interviewing, forming words, and accusing each
+   consume 1 turn.
+5. Once both rows on the Scrabble board are complete,
+   choose Form a Word to decode both words and deduce
+   the culprit's nationality.
+6. Finally, accuse the matching suspect to win!
+
+OOP CONCEPTS DEMONSTRATED:
+- 3-File Structure (heist.h, heist.cpp, main.cpp)
+- Custom DynamicArray<T> Template (No STL containers)
+- Abstract Base Class & Runtime Polymorphism
+- Multi-Level & Virtual Diamond Inheritance (PA)
+- Composition, Aggregation & Association
+- Operator Overloading (<<, >>, ==, +) & Friends
+- Custom Exception Handling (GameException)
+- Singleton Design Pattern (GameEngine)
+====================================================
