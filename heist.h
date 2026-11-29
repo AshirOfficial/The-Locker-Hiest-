@@ -155,47 +155,7 @@ public:
     string getLtrs() const;
     string operator+(const TileRack &o) const { return getLtrs() + " " + o.getLtrs(); }
 };
-// Class Begin: Cottage
-class Cottage
-{
-private:
-    // Aggregation: Cottage utilizes pointers to Location objects that can exist outside it
-    // raw dma commented out: Location** rawLocCache;
-    DynamicArray<Location *> LocCache;
 
-public:
-    Cottage();
-    Cottage(const Cottage &o);
-    Cottage &operator=(const Cottage &o);
-    ~Cottage();
-    Location &getLoc(int idx);
-    void displayLocations() const;
-};
-
-// Class Begin: Scrabble
-class Scrabble
-{
-private:
-    // jagged raw dma commented out: Tile** jaggedRows;
-    DynamicArray<Tile> wordOne, wordTwo;
-
-public:
-    Scrabble();
-    void placeLetter(const Clue &cl);
-    bool isRowDone(WordRow r) const;
-    string getWord(WordRow r) const;
-    void display() const { cout << *this; }
-    friend ostream &operator<<(ostream &out, const Scrabble &brd);
-    friend istream &operator>>(istream &in, Scrabble &brd);
-};
-
-// Class Begin: LeaderBoard
-class LeaderBoard
-{
-public:
-    void display() const;
-    void addScore(const string &det, const string &res, int cred, int tLeft, const string &culp);
-};
 // Class Begin: Character
 class Character
 {
@@ -377,5 +337,44 @@ class LeaderBoard
 public:
     void display() const;
     void addScore(const string &det, const string &res, int cred, int tLeft, const string &culp);
+};
+// Class Begin: GameEngine
+class GameEngine
+{
+private:
+    static GameEngine *instance;
+    // Composition: GameEngine owns Detective, Cottage, and Scrabble objects completely
+    Detective *detective;
+    Cottage *cottage;
+    Scrabble *scrabble;
+    Character *chars[8];
+    // Association: GameEngine utilizes LeaderBoard to read/save scores without owning it
+    LeaderBoard board;
+    GameState state;
+    int maxTurns, startCred, turnPen, wordPen, profIdx;
+    string culpRole, targetW1, targetW2;
+    bool wordsSolved;
+
+    GameEngine();
+    void ldRules();
+    void startNewGame();
+    void playGame();
+    void visitLocation();
+    void interviewPerson();
+    void formWords();
+    void accuseSuspect();
+    void ldData();
+    void finishGame(bool won);
+    bool chkEnd() const { return detective->getCred() <= 0 || detective->getTurns() >= maxTurns; }
+    void printFile(const string &path) const;
+    void pushClue(const Clue &cl);
+    Character *mkChar(const string &nm, const string &rl, const string &nat, char ltr, int pos);
+    friend class Character;
+
+public:
+    static GameEngine &getInstance();
+    static void release();
+    ~GameEngine();
+    void run();
 };
 #endif
